@@ -1,0 +1,8 @@
+interface:
+  display_name: "Geolokace fotografií české krajiny"
+  short_description: "Najde místo podle terénu, ortofot a mapových objektů"
+  brand_color: "#126557"
+  default_prompt: "Použij $geolokace-fotografii-cr k určení místa podle českých mapových dat. Porovnej fotografii s modelem, uveď alternativy a nejistotu."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+{
+  "name": "geolokace-cr",
+  "description": "Geolokace fotografií české krajiny",
+  "owner": { "name": "romansitina" },
+  "plugins": [
+    {
+      "name": "geolokace",
+      "description": "Odhadne místo pořízení fotografie a směr pohledu podle map a výškopisu ČÚZK. Porovná fotografii s vypočteným výhledem.",
+      "source": "./skills",
+      "skills": ["./geolokace-fotografii-cr"],
+      "strict": false
+    }
+  ]
+}

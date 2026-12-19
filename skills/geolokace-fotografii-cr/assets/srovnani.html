@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$nazev | Geolokace fotografií v ČR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1220px;color:#152f32;background:#f4f7f4;font:1rem/1.48 system-ui,sans-serif}
+header,nav,dl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #becfcb}
+b,dt,a{color:#006e64;font-weight:650}
+b{font-size:.77rem;letter-spacing:.1em}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.13;letter-spacing:-.03em;margin:0}
+p{max-width:88ch}
+dl{justify-content:flex-start;column-gap:32px;margin:12px 0 20px}
+dt{font-size:.86rem}
+dd{font-weight:600;margin:0}
+figure{margin:0;isolation:isolate;position:relative;overflow:hidden;background:#d7e5df;--mez:50%}
+img{display:block;width:100%;height:auto}
+#vlevo,input,#delic{position:absolute;inset:0}
+#vlevo{clip-path:inset(0 calc(100% - var(--mez)) 0 0)}
+#delic{left:var(--mez);width:2px;transform:translateX(-1px);background:white;box-shadow:0 0 4px #0007}
+#delic:before{content:'‹  ›';white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:white;box-shadow:0 1px 5px #0006;font-size:1.4rem;font-weight:700}
+input{cursor:ew-resize;opacity:0;width:100%;height:100%;margin:0;touch-action:pan-y}
+figure:focus-within{outline:3px solid #006e64;outline-offset:3px}
+nav{margin:15px 0 8px}
+nav span{font-size:.94rem}
+button{color:white;background:#006e64;padding:9px 16px;font:inherit;border:0;border-radius:4px;cursor:pointer}
+button:hover{background:#004d45}
+footer,small{font-size:.9rem;color:#476368}
+footer{padding-top:12px;border-top:1px solid #becfcb}
+</style>
+<header><b>GEOLOKACE FOTOGRAFIÍ V ČR</b>$mapa</header>
+<main>
+<h1>$nazev</h1>
+<p>$zaver</p>
+<dl>$parametry</dl>
+<noscript>Pro posouvání dělicí čáry povolte JavaScript.</noscript>
+<figure>
+<img id="vpravo" src="$render" data-prekryv="$prekryv" alt="Model povrchu">
+<img id="vlevo" src="$foto" alt="Porovnávaná fotografie">
+<div id="delic" aria-hidden="true"></div>
+<input type="range" min="0" max="100" step="1" value="50" aria-label="Podíl viditelné fotografie v procentech">
+</figure>
+<nav><strong>Vlevo fotografie <span id="podil">50 %</span> · vpravo <span id="vrstva">model povrchu</span></strong>$volba</nav>
+<small>Posuňte dělicí čáru myší, prstem nebo šipkami na klávesnici. Klávesy Home a End zobrazí vždy jeden celý snímek.</small>
+<p>$legenda</p>
+<p>$poznamka</p>
+</main>
+<footer>$autorstvi</footer>
+<script>
+const najdi = (s) => document.querySelector(s);
+const jezdec = najdi('input');
+const volba = najdi('#volba');
+const vpravo = najdi('#vpravo');
+const model = vpravo.src;
+function pohyb() {
+  najdi('figure').style.setProperty('--mez', jezdec.value + '%');
+  najdi('#podil').textContent = jezdec.value + ' %';
+}
+jezdec.addEventListener('input', pohyb);
+pohyb();
+if (volba) volba.addEventListener('click', () => {
+  const aktivni = volba.getAttribute('aria-pressed') !== 'true';
+  volba.setAttribute('aria-pressed', String(aktivni));
+  volba.textContent = aktivni ? 'Ukázat model' : 'Ukázat překryv';
+  vpravo.src = aktivni ? vpravo.dataset.prekryv : model;
+  vpravo.alt = aktivni ? 'Projekce do fotografie' : 'Model povrchu';
+  najdi('#vrstva').textContent = aktivni ? 'překryv' : 'model povrchu';
+});
+</script>
+</html>
