@@ -8,6 +8,14 @@ Na silnici [mezi Křečovicemi a Strážovicemi](https://mapy.cz/letecka?source=
 
 [**Celý rozbor v PDF**](galerie/vesnicko.pdf) · [Model povrchu](galerie/vesnicko-model.png) · [Překryv hřbetů](galerie/vesnicko-prekryv.png) · [Porovnání s posuvníkem (HTML)](galerie/vesnicko.html)
 
+## Mrtvé jezero
+
+**Kde stojí ti dva čundráci?** Na fotce sahá voda až k hrázi. Na leteckém snímku z roku 2024 je břeh jinde.
+
+https://github.com/user-attachments/assets/f458b72d-8b49-4a26-be59-9e45156c82b0
+
+*Film se zvukem · 1 min* · [Původní fotka](galerie/jezero-foto.jpg) · [Rekonstrukce výhledu](galerie/jezero.jpg) · [Údolí v letech 1953 až 2024](galerie/jezero-v-case.jpg)
+
 ## Co skill dělá
 
 Z jedné nebo více fotek české krajiny odhadne, **kde fotograf stál a kterým směrem se díval**.
