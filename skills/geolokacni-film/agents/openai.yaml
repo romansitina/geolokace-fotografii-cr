@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geolokační film"
+  short_description: "Od stop na fotce přes výběr režie k filmu s hudbou"
+  default_prompt: "Použij $geolokacni-film na přiloženou fotku. Navrhni podle ní několik režijních voleb a po mé odpovědi vytvoř film o hledání místa."

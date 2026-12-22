@@ -5,9 +5,9 @@
   "plugins": [
     {
       "name": "geolokace",
-      "description": "Odhadne místo pořízení fotografie a směr pohledu podle map a výškopisu ČÚZK. Porovná fotografii s vypočteným výhledem.",
+      "description": "Odhadne polohu kamery podle map a výškopisu ČÚZK. Na přání vytvoří z pátrání krátký film s hudbou.",
       "source": "./skills",
-      "skills": ["./geolokace-fotografii-cr"],
+      "skills": ["./geolokace-fotografii-cr", "./geolokacni-film"],
       "strict": false
     }
   ]
